@@ -110,3 +110,29 @@ char* ReverseSentence(char *pData)
     return pData;
 }
 ```
+
+## 左转字符串
+输入“abcdefg”和“2”，输出“cdefgab”。
+同样，两次翻转可以解决这个问题。
+```
+char* LeftRotateString(char* pStr, int n)
+{
+    if(pStr != nullptr)
+    {
+        int nLength = static_cast<int>(strlen(pStr));
+        if(nLength > 0 && n > 0 && n < nLength)
+        {
+            char* pFirstStart = pStr;
+            char* pFirstEnd = pStr + n - 1;
+            char* pSecondStart = pStr + n;
+            char* pSecondEnd = pStr + nLength - 1;
+            //翻转
+            Reverse(pFirstStart, pFirstEnd);
+            Reverse(pSecondStart, pSecondEnd);
+            Reverse(pFirstStart, pSecondEnd);
+        }
+    }
+
+    return pStr;
+}
+```
