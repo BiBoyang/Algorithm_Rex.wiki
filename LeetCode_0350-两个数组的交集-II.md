@@ -71,4 +71,3 @@ public:
 
 如果nums1的大小小于nums2，则应该选择第二种方法，最慢也是和hash法持平（在排好序的情况下）。
 
-//http://time.geekbang.org/column/article/85176
