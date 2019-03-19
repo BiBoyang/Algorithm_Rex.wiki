@@ -28,8 +28,6 @@ public:
         if (nums.empty() || nums.back() < 0 || nums.front() > 0) 
             return {};
         for (int k = 0; k < nums.size(); ++k) {
-            if (nums[k] > 0) 
-                break;
             //排序后的结果中，如果有连续两个相同的数字，则跳过判断，以免重复
             if (k > 0 && nums[k] == nums[k - 1]) 
                 continue;
