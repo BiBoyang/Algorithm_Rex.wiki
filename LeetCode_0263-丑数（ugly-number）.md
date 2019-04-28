@@ -64,3 +64,31 @@ public:
 };
 
 ```
+
+#### 方法二
+上面的方法虽然简单，但是存在一个问题。那就是不管是不是丑数，都会进行一次判断。我们观察定义，可以发现，每一个丑数都是另外一个丑数的乘以2、3或者5的结果。
+我们把得到的第一个丑数乘以2以后得到的大于M的结果记为M2。同样，我们把已有的每一个丑数乘以3和5，能得到第一个大于M的结果M3和M5。那么M后面的那一个丑数应该是M2,M3和M5当中的最小值：Min(M2,M3,M5)。比如将丑数数组中的数字按从小到大乘以2，直到得到第一个大于M的数为止，那么应该是2 * 2=4<M，3 * 2=6>M，所以M2=6。同理，M3=6，M5=10。所以下一个丑数应该是6。
+```
+class Solution {
+public:
+    int nthUglyNumber(int n) {
+        vector<int> ugly(n, 1), idx(3, 0);
+        for (int i = 1; i < n; ++i){
+            int a = ugly[idx[0]]*2, b = ugly[idx[1]]*3, c = ugly[idx[2]]*5;
+            int next = min(a, min(b, c));
+            if (next == a){
+                ++idx[0];
+            } 
+            if (next == b){
+                ++idx[1];
+            } 
+            if (next == c){
+                ++idx[2];
+            }
+            ugly[i] = next;
+        }
+        return ugly.back();
+    }
+};
+
+```
