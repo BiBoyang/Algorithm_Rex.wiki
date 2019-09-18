@@ -1,3 +1,4 @@
+
 编写一个高效的算法来判断 m x n 矩阵中，是否存在一个目标值。该矩阵具有如下特性：
 > * 每行中的整数从左到右按升序排列。
 > * 每行的第一个整数大于前一行的最后一个整数。
@@ -25,11 +26,37 @@ target = 13
 输出: false
 
 ## 答案
-简单的分治法，把二维数组摊平，不停地进行二分直到找到对应的结果。 
+## 方法一：
+右上角扫描法，确定右上角的点，如果目标数字比当年数字大，则向下；如果小，则向左。        
+时间复杂度：O(m+n)
+空间复杂度：O(1)
+```C++
+class Solution {
+public:
+    bool searchMatrix(vector<vector<int>>& matrix, int target) {
+        if (matrix.empty() || matrix[0].empty()) return false;
+        int i = 0, j = matrix[0].size() - 1;
+        while (i < matrix.size() && j >= 0) {
+            if (matrix[i][j] == target) {
+                return true;
+            }
+            if (matrix[i][j] > target) {
+                j -- ;
+            } else { 
+                i ++ ;
+            }
+        }
+        return false;
+    }
+};
 
-时间复杂度：O(log(mn))；
+```
 
-空间复杂度：O(1)；
+## 方法二：
+简单的分治法，把二维数组摊平，不停地进行二分直到找到对应的结果。        
+时间复杂度：O(log(mn))；       
+空间复杂度：O(1)；     
+
 ```C++
 class Solution {
 public:
@@ -49,5 +76,6 @@ public:
         }
         return false;
     }
+    int div
 };
 ```
