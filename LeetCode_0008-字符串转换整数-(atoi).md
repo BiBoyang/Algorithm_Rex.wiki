@@ -48,8 +48,7 @@
      因此返回 INT_MIN (−231) 。
 
 ## 解答
-```
-
+```C++
 class Solution {
 public:
     int myAtoi(string str) {
