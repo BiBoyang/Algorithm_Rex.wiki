@@ -52,13 +52,13 @@ rev = temp;
 
 为了便于解释，我们假设 rev 是正数。
 
-> 1. 如果 temp=rev⋅10+pop导致溢出，那么一定有 rev≥INTMAX/10。
-> 2. 如果 rev>INTMAX/10，那么 temp=rev⋅10+pop一定会溢出。
-> 3. 如果 rev==INTMAX/10​，那么只要 pop>7，temp=rev⋅10+pop 就会溢出。
+> 1. 如果 temp=rev⋅10+pop导致溢出，那么一定有 rev≥INT_MAX/10。
+> 2. 如果 rev>INT_MAX/10，那么 temp=rev⋅10+pop一定会溢出。
+> 3. 如果 rev==INT_MAX/10​，那么只要 pop>7，temp=rev⋅10+pop 就会溢出。
 
-当 rev\text{rev}rev 为负时可以应用类似的逻辑。
+当 rev 为负时可以应用类似的逻辑。
 
-```
+```C++
 class Solution {
 public:
     int reverse(int x) {
