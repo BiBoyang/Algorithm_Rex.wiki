@@ -45,6 +45,5 @@ public:
         }
         return false;
     }
-    int div
 };
 ```
