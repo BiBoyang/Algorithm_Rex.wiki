@@ -41,7 +41,7 @@
 输出："/a/b/c"
 
 ## 解答
-```
+```C++
 class Solution {
 public:
     string simplifyPath(string path) {
