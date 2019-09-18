@@ -21,8 +21,8 @@
      请注意，你的答案必须是 子串 的长度，"pwke" 是一个子序列，不是子串。
 
 ## 解答
-#### 方法一(hash法)
-```
+#### 方法一：hash法
+```C++
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
@@ -54,7 +54,7 @@ public:
 注意点
 > 1. ``left = max(left, hashMap[s[right]]);``，这里要注意，这里因为是在循环内第一行，所以我们要明白，这里的hashMap[s[right]]使用的实际上是上一轮的值，如果这里有值了，说明已经存在相同的字符了，至少是第二轮
 
-```
+```C++
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
@@ -86,11 +86,14 @@ public:
 | 6 | 2 | 3 | 6 |
 
 > 1.开始遍历字符串;
+
 > 2.如果没有遇到重复字母，我们可以把**maxLen**每次都加1;
+
 > 3.没有遇到重复字符的时候，对应的字符的**last[s[i]]**都会为-1，但是会保存当前**i**，以便在下次遇到的时候用到;
+
 > 4.当我们遇到重复字符的时候，**last[s[i]]**说明不是-1了，则会大于等于left；
 
-```
+```C++
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
@@ -110,7 +113,7 @@ public:
 };
 ```
 或者
-```
+```C++
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
