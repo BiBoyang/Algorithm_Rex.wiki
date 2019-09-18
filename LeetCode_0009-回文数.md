@@ -25,7 +25,7 @@
 ## 解答
 #### 方法一
 转成字符串（虽然不可以，但是可以试一下）。
-```
+```C++
 class Solution {
 public:
     bool isPalindrome(int x) {
