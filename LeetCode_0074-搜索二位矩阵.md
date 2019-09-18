@@ -25,10 +25,11 @@ target = 13
 输出: false
 
 ## 答案
-简单的分治法，把二维数组摊平，不停地进行二分直到找到对应的结果。
+简单的分治法，把二维数组摊平，不停地进行二分直到找到对应的结果。 
+
 时间复杂度：O(log(mn))；
 空间复杂度：O(1)；
-```
+``C++`
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
