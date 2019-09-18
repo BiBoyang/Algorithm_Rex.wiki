@@ -19,7 +19,7 @@
 设状态dp[j][i]表示索引j到索引i的子串是否是回文串。则转移方程为：
 ![](https://upload-images.jianshu.io/upload_images/6946981-a5f3dcc2b314fd49.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/799)
 我们利用这个去进行计算。
-```
+```C++
 class Solution {
 public:
     string longestPalindrome(string s) {
@@ -61,7 +61,7 @@ public:
 
 #### 方法二
 Manacher 算法。
-```
+```C++
 class Solution {
 public:
 	void HandleString(string &s) {
