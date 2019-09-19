@@ -46,7 +46,7 @@ public:
 #### 方法二：递归法
 我们使用同样的二分法来解决       
 时间复杂度：O(logn)       
-空间复杂度：O(n)
+空间复杂度：O(1)
 ```C++
 class Solution {
 public:
