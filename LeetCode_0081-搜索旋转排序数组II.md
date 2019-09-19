@@ -22,18 +22,21 @@
 
 ## 答案
 #### 方法一：hash法
-最简单的方法，我们使用一个hash表来进行遍历
-```
+最简单的方法，我们使用一个hash表来进行遍历。        
+时间复杂度：O(n)      
+空间复杂度：O(n)      
+```C++
 class Solution {
 public:
     bool search(vector<int>& nums, int target) {
-        unordered_map<int, int> numsIndexMap;//numsIndexM[nums[index]] = index,将值与下标标记 
-        for (int index = 0; index < nums.size(); ++index) { 
-            numsIndexMap[nums[index]] = index; 
-        } 
-        if (numsIndexMap.count(target) != 0){
-            return true; 
-        } else { 
+        unordered_map<int,int> map;
+        int len = nums.size();
+        for(int i = 0;i < len; i++) {
+            map[nums[i]] = i;
+        }
+        if(map.count(target) != 0) {
+            return true;
+        } else {
             return false;
         }
     }
@@ -41,8 +44,10 @@ public:
 ```
 
 #### 方法二：递归法
-我们使用同样的二分法来解决
-```
+我们使用同样的二分法来解决       
+时间复杂度：O(logn)       
+空间复杂度：O(n)
+```C++
 class Solution {
 public:
     bool search(vector<int>& nums, int target) {
