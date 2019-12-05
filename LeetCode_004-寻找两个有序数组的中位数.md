@@ -19,42 +19,59 @@ nums2 = [3, 4]
 则中位数是 (2 + 3)/2 = 2.5
 
 ## 解答
-```
+```C++
+class Solution { 
+    public: 
+    double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
+        int m = nums1.size(), n = nums2.size(); 
+        //一定把大的那个数组放到前边，使得m是大数组的大小，n是小数组的大小
+        if (m < n) 
+            return findMedianSortedArrays(nums2, nums1); 
+        //小的那个数组为空的情况
+        if (n == 0) {
+            return ((double)nums1[(m - 1) / 2.0] + (double)nums1[m / 2]) / 2.0;
+        }
+        //设置
+        int left = 0, right = n * 2; 
+        while (left <= right) { 
+            int mid2 = (left + right) / 2; 
+            int mid1 = m + n - mid2;
+            
+            double L1,L2,R1,R2;
+            if(mid1 == 0) {
+                L1 = INT_MIN;
+            } else {
+                L1 = nums1[(mid1 - 1) / 2];
+            }
+            
+            if(mid2 == 0) {
+                L2 = INT_MIN;
+            } else {
+                L2 = nums2[(mid2 - 1) / 2];
+            }
+            
+            if(mid1 == m * 2) {
+                R1 = INT_MAX;
+            } else {
+                R1 = nums1[mid1 / 2];
+            }
+            
+            if(mid2 == n*2) {
+                R2 = INT_MAX;
+            } else {
+                R2 = nums2[mid2 / 2];
+            }
 
-class Solution {
-public:
-	double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
-		int n = nums1.size();
-		int m = nums2.size();
-
-		if (n > m)  //保证数组1一定最短
-		{
-			return findMedianSortedArrays(nums2, nums1);
-		}
-
-		// Ci 为第i个数组的割,比如C1为2时表示第1个数组只有2个元素。LMaxi为第i个数组割后的左元素。RMini为第i个数组割后的右元素。
-		int LMax1, LMax2, RMin1, RMin2, c1, c2, lo = 0, hi = 2 * n;  //我们目前是虚拟加了'#'所以数组1是2*n长度
-
-		while (lo <= hi)   //二分
-		{
-			c1 = (lo + hi) / 2;  //c1是二分的结果
-			c2 = m + n - c1;
-
-			LMax1 = (c1 == 0) ? INT_MIN : nums1[(c1 - 1) / 2];
-			RMin1 = (c1 == 2 * n) ? INT_MAX : nums1[c1 / 2];
-			LMax2 = (c2 == 0) ? INT_MIN : nums2[(c2 - 1) / 2];
-			RMin2 = (c2 == 2 * m) ? INT_MAX : nums2[c2 / 2];
-
-			if (LMax1 > RMin2)
-				hi = c1 - 1;
-			else if (LMax2 > RMin1)
-				lo = c1 + 1;
-			else
-				break;
-		}
-		return (max(LMax1, LMax2) + min(RMin1, RMin2)) / 2.0;
-	}
+            
+            if (L1 > R2) 
+                left = mid2 + 1; 
+            else if (L2 > R1) 
+                right = mid2 - 1; 
+            else 
+                return (max(L1, L2) + min(R1, R2)) / 2; 
+        } 
+        return -1; 
+    }
 };
 
 ```
-
