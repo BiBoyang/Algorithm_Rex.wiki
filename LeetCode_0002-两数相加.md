@@ -32,44 +32,38 @@
 class Solution {
 public:
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
-        //创建临时一个结点
         ListNode *temp = new ListNode(0);
         ListNode *res = temp;
-        bool isTenExc = false;
-        int sum;
+        bool isTenExc = false;//判断是否超过10
+        int sum ;
         while(l1 || l2) {
-            //每次进入循环的时候要刷新sum的值
             sum = 0;
-            //加入结点l1的值和下一个结点
-            if(l1){
+            if(l1) {
                 sum += l1->val;
-                l1 = l1 -> next;
+                l1 = l1->next;
             }
-            //加入结点l2的值和下一个结点
             if(l2) {
                 sum += l2->val;
                 l2 = l2->next;
             }
-            //上一轮超过10了需要加1
-            if(isTenExc)
+            //记录上一轮的进位
+            if(isTenExc) {
                 sum += 1;
-            if(sum >=10) {
-                sum -= 10;
-                isTenExc = true;
-            }else{ 
-                isTenExc = false;
             }
-            //创建下一个结点
+            if(sum >= 10) {
+                sum = sum % 10;
+                isTenExc = true;
+            } else {
+                isTenExc = false;
+            }  
             temp->next = new ListNode(sum);
-            //把指针指向下一个结点
-            temp = temp -> next;
-             
+            temp = temp->next;
         }
-        
-        if(isTenExc)
-            temp->next = new ListNode(1); 
-        //因为头结点是0，所以我们从第二个开始
+        if(isTenExc) {
+            temp->next = new ListNode(1);
+        } 
         return res->next;
     }
 };
+
 ```
